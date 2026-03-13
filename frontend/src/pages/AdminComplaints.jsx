@@ -189,6 +189,33 @@ const AdminComplaints = () => {
               {/* Complaint Content */}
               <h3 className="complaint-title">{complaint.title}</h3>
               <p className="complaint-description">{complaint.description}</p>
+              
+              {/* Location */}
+              {complaint.location && (
+                <p className="complaint-location">
+                  <strong>Location:</strong> {complaint.location}
+                </p>
+              )}
+
+              {/* Proof Image */}
+              {complaint.proofImage && (
+                <div className="proof-image">
+                  <strong>Proof:</strong>
+                  <br />
+                  <img
+                    src={complaint.proofImage}
+                    alt="Complaint Proof"
+                    style={{
+                      maxWidth: '100%',
+                      maxHeight: '300px',
+                      objectFit: 'contain',
+                      marginTop: '10px',
+                      borderRadius: '8px',
+                      border: '1px solid #eee'
+                    }}
+                  />
+                </div>
+              )}
 
               {/* Current Management Response */}
               {complaint.adminResponse && (

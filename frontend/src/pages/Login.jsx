@@ -53,11 +53,76 @@ const Login = () => {
 
   return (
     <div className="auth-container">
-      <div className="auth-card">
-        <div className="auth-header">
-          <h1>Campus Voice</h1>
-          <p>Login to your account</p>
+      <div className="auth-split-wrapper">
+        <div className="auth-story" style={{ transition: 'all 0.3s ease-in-out' }}>
+          {userType === 'student' ? (
+            <>
+              <h2>
+                Empowering <br />
+                <span className="highlight">Student Voices</span>
+              </h2>
+              <p>
+                Welcome to the Smart Campus Service Portal. A unified platform designed to bridge the gap between students and management, ensuring every concern is heard, tracked, and resolved efficiently.
+              </p>
+              <ul className="auth-features">
+                <li>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  Quick & Easy Issue Reporting
+                </li>
+                <li>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  Transparent Tracking System
+                </li>
+                <li>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  Direct Management Feedback
+                </li>
+              </ul>
+            </>
+          ) : (
+            <>
+              <h2>
+                Manage With <br />
+                <span className="highlight">Efficiency</span>
+              </h2>
+              <p>
+                Access the Management Dashboard. A powerful centralized hub allowing administrators to oversee campus operations, prioritize critical issues, and resolve them systematically.
+              </p>
+              <ul className="auth-features">
+                <li>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  Centralized Complaint Hub
+                </li>
+                <li>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  Data-Driven Insights
+                </li>
+                <li>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  Real-time Status Updates
+                </li>
+              </ul>
+            </>
+          )}
         </div>
+
+        <div className="auth-card">
+          <div className="auth-header">
+            <h1>Welcome Back</h1>
+            <p>Login to your account</p>
+          </div>
 
         <form onSubmit={handleSubmit} className="auth-form">
           <div className="form-group">
@@ -117,11 +182,12 @@ const Login = () => {
           </button>
         </form>
 
-        {userType === 'student' && (
-          <div className="auth-footer">
-            <p>Don't have an account? <Link to="/register">Register here</Link></p>
-          </div>
-        )}
+          {userType === 'student' && (
+            <div className="auth-footer">
+              <p>Don't have an account? <Link to="/register">Register here</Link></p>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

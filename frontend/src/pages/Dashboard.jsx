@@ -15,12 +15,45 @@ const Dashboard = () => {
     inProgress: 0,
     resolved: 0
   });
-  const [recentComplaints, setRecentComplaints] = useState([]);
+  const [allComplaints, setAllComplaints] = useState([]);
   const [loading, setLoading] = useState(true);
+  
+  // Filters for recent complaints
+  const [categoryFilter, setCategoryFilter] = useState('All');
+  const [statusFilter, setStatusFilter] = useState('All');
+  const [filteredRecent, setFilteredRecent] = useState([]);
+
+  const categories = ['All', 'Hostel', 'Mess', 'Transport', 'Academics', 'Others'];
+  const statuses = ['All', 'Pending', 'In Progress', 'Resolved'];
 
   useEffect(() => {
     fetchDashboardData();
   }, []);
+
+  useEffect(() => {
+    if (allComplaints.length > 0) {
+      filterComplaints();
+    }
+  }, [categoryFilter, statusFilter, allComplaints]);
+
+  const filterComplaints = () => {
+    let filtered = allComplaints;
+    
+    if (categoryFilter !== 'All') {
+      filtered = filtered.filter(c => c.category === categoryFilter);
+    }
+    
+    if (statusFilter !== 'All') {
+      filtered = filtered.filter(c => c.status === statusFilter);
+    }
+    
+    // Sort by newest first and get top 5 for the "Recent" view
+    const sortedAndLimited = filtered
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+      .slice(0, 5);
+      
+    setFilteredRecent(sortedAndLimited);
+  };
 
   const fetchDashboardData = async () => {
     try {
@@ -28,6 +61,7 @@ const Dashboard = () => {
       const complaints = response.data;
       
       // Calculate statistics
+      setAllComplaints(complaints);
       setStats({
         totalComplaints: complaints.length,
         pending: complaints.filter(c => c.status === 'Pending').length,
@@ -35,8 +69,8 @@ const Dashboard = () => {
         resolved: complaints.filter(c => c.status === 'Resolved').length
       });
       
-      // Get 5 most recent complaints
-      setRecentComplaints(complaints.slice(0, 5));
+      // Initialize recent complaints
+      setFilteredRecent(complaints.slice(0, 5));
       
       setLoading(false);
     } catch (error) {
@@ -53,6 +87,37 @@ const Dashboard = () => {
       </div>
     );
   }
+
+  const renderDropdown = (title, complaintsList) => {
+    return (
+      <div className="stat-dropdown">
+        <div className="dropdown-header">
+          <h4>{title}</h4>
+        </div>
+        <div className="dropdown-content">
+          {complaintsList && complaintsList.length > 0 ? (
+            <ul>
+              {complaintsList.map(c => (
+                <li key={c._id} onClick={(e) => {
+                  e.stopPropagation();
+                  navigate('/my-complaints');
+                }}>
+                  <div className="complaint-dropdown-item">
+                    <span className="complaint-title-trunc">{c.title}</span>
+                    <span className={`badge badge-${c.status.toLowerCase().replace(' ', '')} complaint-badge-trunc`}>
+                      {c.status}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="no-data">No complaints found</p>
+          )}
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div className="dashboard-container">
@@ -72,6 +137,7 @@ const Dashboard = () => {
               <h3>{stats.totalComplaints}</h3>
               <p>Total Complaints</p>
             </div>
+            {renderDropdown('All Complaints', allComplaints)}
           </div>
 
           <div className="stat-card stat-pending">
@@ -80,6 +146,7 @@ const Dashboard = () => {
               <h3>{stats.pending}</h3>
               <p>Pending</p>
             </div>
+            {renderDropdown('Pending', allComplaints.filter(c => c.status === 'Pending'))}
           </div>
 
           <div className="stat-card stat-progress">
@@ -88,6 +155,7 @@ const Dashboard = () => {
               <h3>{stats.inProgress}</h3>
               <p>In Progress</p>
             </div>
+            {renderDropdown('In Progress', allComplaints.filter(c => c.status === 'In Progress'))}
           </div>
 
           <div className="stat-card stat-resolved">
@@ -96,6 +164,7 @@ const Dashboard = () => {
               <h3>{stats.resolved}</h3>
               <p>Resolved</p>
             </div>
+            {renderDropdown('Resolved', allComplaints.filter(c => c.status === 'Resolved'))}
           </div>
         </div>
 
@@ -135,24 +204,68 @@ const Dashboard = () => {
         </div>
 
         {/* Recent Complaints */}
-        {recentComplaints.length > 0 && (
+        {(filteredRecent.length > 0 || categoryFilter !== 'All' || statusFilter !== 'All') && (
           <div className="recent-complaints">
             <h2>Recent Complaints</h2>
-            <div className="complaints-list">
-              {recentComplaints.map((complaint) => (
-                <div key={complaint._id} className="complaint-item-mini">
-                  <div className="complaint-mini-header">
-                    <h4>{complaint.title}</h4>
-                    <span className={`badge badge-${complaint.status.toLowerCase().replace(' ', '')}`}>
-                      {complaint.status}
-                    </span>
-                  </div>
-                  <p className="text-muted text-small">
-                    {new Date(complaint.createdAt).toLocaleDateString()}
-                  </p>
-                </div>
-              ))}
+            
+            {/* Filters Section */}
+            <div className="filters-section card" style={{marginBottom: '20px'}}>
+              <div className="filter-group">
+                <label>Category:</label>
+                <select 
+                  className="form-control"
+                  value={categoryFilter}
+                  onChange={(e) => setCategoryFilter(e.target.value)}
+                >
+                  {categories.map(cat => (
+                    <option key={cat} value={cat}>{cat}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="filter-group">
+                <label>Status:</label>
+                <select 
+                  className="form-control"
+                  value={statusFilter}
+                  onChange={(e) => setStatusFilter(e.target.value)}
+                >
+                  {statuses.map(status => (
+                    <option key={status} value={status}>{status}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="filter-info">
+                Showing {filteredRecent.length} top result(s)
+              </div>
             </div>
+
+            {filteredRecent.length === 0 ? (
+               <div className="empty-state" style={{padding: '30px'}}>
+                 <p>No complaints match your filters.</p>
+               </div>
+            ) : (
+              <div className="complaints-list">
+                {filteredRecent.map((complaint) => (
+                  <div key={complaint._id} className="complaint-item-mini">
+                    <div className="complaint-mini-header">
+                      <div className="flex align-center gap-1">
+                         <h4>{complaint.title}</h4>
+                         <span className="badge badge-category" style={{fontSize: '0.7em', padding: '2px 6px'}}>{complaint.category}</span>
+                      </div>
+                      <span className={`badge badge-${complaint.status.toLowerCase().replace(' ', '')}`}>
+                        {complaint.status}
+                      </span>
+                    </div>
+                    <p className="text-muted text-small">
+                      {new Date(complaint.createdAt).toLocaleDateString()}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+            
             <button 
               className="btn btn-secondary mt-2"
               onClick={() => navigate('/my-complaints')}
@@ -162,7 +275,7 @@ const Dashboard = () => {
           </div>
         )}
 
-        {recentComplaints.length === 0 && (
+        {allComplaints.length === 0 && (
           <div className="empty-state">
             <div className="empty-icon">Empty</div>
             <h3>No Complaints Yet</h3>

@@ -75,11 +75,42 @@ const Register = () => {
 
   return (
     <div className="auth-container">
-      <div className="auth-card">
-        <div className="auth-header">
-          <h1>Student Registration</h1>
-          <p>Create your account</p>
+      <div className="auth-split-wrapper">
+        <div className="auth-story">
+          <h2>
+            Join Our <br />
+            <span className="highlight">Smart Campus</span>
+          </h2>
+          <p>
+            Be part of a responsive educational environment. Register to report issues, track resolutions, and engage with campus improvements directly through our streamlined portal.
+          </p>
+          <ul className="auth-features">
+            <li>
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+              </svg>
+              Stay Anonymous on the Public Feed
+            </li>
+            <li>
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+              </svg>
+              Support Peers' Valid Complaints
+            </li>
+            <li>
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+              </svg>
+              Receive Live Status Updates
+            </li>
+          </ul>
         </div>
+
+        <div className="auth-card">
+          <div className="auth-header">
+            <h1>Create Account</h1>
+            <p>Start managing your campus experience</p>
+          </div>
 
         <form onSubmit={handleSubmit} className="auth-form">
           <div className="form-group">
@@ -194,8 +225,9 @@ const Register = () => {
           </button>
         </form>
 
-        <div className="auth-footer">
-          <p>Already have an account? <Link to="/login">Login here</Link></p>
+          <div className="auth-footer">
+            <p>Already have an account? <Link to="/login">Login here</Link></p>
+          </div>
         </div>
       </div>
     </div>
