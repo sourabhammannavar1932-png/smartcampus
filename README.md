@@ -346,3 +346,5 @@ This project is developed for educational purposes and is available under the MI
 **Default Management Credentials:**  
 Email: management@rcee.ac.in  
 Password: 1234
+#   s m a r t c a m p u s  
+ 
