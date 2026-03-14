@@ -340,7 +340,7 @@ This project is developed for educational purposes and is available under the MI
 ---
 
 **Developed by:** Mahesh M Badasad
-**GitHub:** [github.com/sourabhammannavar1932](https://github.com/sourabhammannavar1932)  
+**GitHub:** [github.com/sourabhammannavar1932-png](https://github.com/sourabhammannavar1932-png)  
 
 
 **Default Management Credentials:**  
