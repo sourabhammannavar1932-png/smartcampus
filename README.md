@@ -339,12 +339,13 @@ This project is developed for educational purposes and is available under the MI
 
 ---
 
-**Developed by:** Maganti Praveen Sai  
-**GitHub:** [github.com/Maganti-Praveen](https://github.com/Maganti-Praveen)  
-**LinkedIn:** [linkedin.com/in/maganti-praveen-sai/](https://www.linkedin.com/in/maganti-praveen-sai/)
+**Developed by:** Mahesh M Badasad
+**GitHub:** [github.com/sourabhammannavar1932](https://github.com/sourabhammannavar1932)  
+
 
 **Default Management Credentials:**  
 Email: management@rcee.ac.in  
-Password: 1234
-#   s m a r t c a m p u s  
+Password: 123
+#   s m a r t c a m p u s 
+ 
  
